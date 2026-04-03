@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IEEE RIT TechFest 2026 — Booting...</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+    /* ── BOOT SCREEN ─────────────────────────────── */
+    .boot-screen {
+      position: fixed; inset: 0; z-index: 200;
+      background: var(--bg-void);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2.5rem;
+      animation: bootFadeOut 0.8s ease 5.5s forwards;
+    }
+
+    @keyframes bootFadeOut {
+      0%   { opacity: 1; }
+      100% { opacity: 0; pointer-events: none; }
+    }
+
+    .boot-logo {
+      text-align: center;
+      animation: bootLogoIn 1s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes bootLogoIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .boot-ieee {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--neon-cyan);
+      text-shadow: var(--glow-cyan);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .boot-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.05em;
+      color: var(--text-bright);
+    }
+
+    .boot-title .t1 { color: var(--neon-purple); text-shadow: var(--glow-purple); }
+    .boot-title .t2 { color: var(--neon-cyan); text-shadow: var(--glow-cyan); }
+
+    .boot-year {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 12vw, 9rem);
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--neon-teal);
+      text-shadow: none;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      margin-top: -0.5rem;
+      position: relative;
+    }
+
+    .boot-year::after {
+      content: '2026';
+      position: absolute; top: 0; left: 0;
+      color: var(--neon-teal);
+      -webkit-text-stroke: 0;
+      text-shadow: var(--glow-teal);
+      animation: yearFlicker 0.15s step-end infinite;
+      clip-path: inset(0 100% 0 0);
+      animation: yearReveal 2s ease 0.8s forwards;
+    }
+
+    @keyframes yearReveal {
+      0%   { clip-path: inset(0 100% 0 0); }
+      100% { clip-path: inset(0 0% 0 0); }
+    }
+
+    /* ── LOADING BAR ─────────────────────────────── */
+    .boot-loader { width: 300px; }
+
+    .boot-loader-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.6rem;
+      display: flex; justify-content: space-between;
+    }
+
+    .boot-loader-track {
+      width: 100%; height: 3px;
+      background: var(--border-dim);
+      position: relative; overflow: hidden;
+    }
+
+    .boot-loader-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan), var(--neon-teal));
+      box-shadow: 0 0 12px var(--neon-cyan);
+      animation: loadBar 4.5s cubic-bezier(0.4,0,0.2,1) 0.3s forwards;
+      width: 0;
+    }
+
+    @keyframes loadBar {
+      0%   { width: 0%; }
+      30%  { width: 35%; }
+      60%  { width: 65%; }
+      85%  { width: 88%; }
+      100% { width: 100%; }
+    }
+
+    /* ── TERMINAL LINES ──────────────────────────── */
+    .boot-terminal {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+      text-align: left;
+      width: 300px;
+    }
+
+    .boot-terminal .line { opacity: 0; }
+    .boot-terminal .line.ok { color: var(--neon-teal); }
+    .boot-terminal .line.warn { color: var(--neon-purple); }
+
+    .boot-terminal .line:nth-child(1) { animation: lineIn 0.3s ease 0.5s forwards; }
+    .boot-terminal .line:nth-child(2) { animation: lineIn 0.3s ease 1.0s forwards; }
+    .boot-terminal .line:nth-child(3) { animation: lineIn 0.3s ease 1.5s forwards; }
+    .boot-terminal .line:nth-child(4) { animation: lineIn 0.3s ease 2.0s forwards; }
+    .boot-terminal .line:nth-child(5) { animation: lineIn 0.3s ease 2.6s forwards; }
+    .boot-terminal .line:nth-child(6) { animation: lineIn 0.3s ease 3.2s forwards; }
+    .boot-terminal .line:nth-child(7) { animation: lineIn 0.3s ease 4.0s forwards; }
+
+    @keyframes lineIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ── HOME page hidden initially ─────────────── */
+    .home-content { opacity: 0; transition: opacity 0.8s ease; }
+    .home-content.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="scanlines"></div>
+  <div class="particles"></div>
+
+  <!-- ── BOOT SCREEN ───────────────────────────────── -->
+  <div class="boot-screen" id="bootScreen">
+
+    <div class="boot-logo">
+      <div class="boot-ieee">◆ IEEE &nbsp;·&nbsp; RIT BANGLORE &nbsp;·&nbsp; STUDENT BRANCH ◆</div>
+      <div class="boot-title">
+        <span class="t1">TECH</span><span class="t2">FEST</span>
+      </div>
+      <div class="boot-year">2026</div>
+    </div>
+
+    <div class="boot-loader">
+      <div class="boot-loader-label">
+        <span>SYSTEM BOOT</span>
+        <span id="pct">0%</span>
+      </div>
+      <div class="boot-loader-track">
+        <div class="boot-loader-bar"></div>
+      </div>
+    </div>
+
+    <div class="boot-terminal">
+      <div class="line">&gt; Initializing TECHFEST kernel v2026.1...</div>
+      <div class="line ok">&gt; [OK] Neural interface connected</div>
+      <div class="line ok">&gt; [OK] Event matrix loaded: 12 modules</div>
+      <div class="line ok">&gt; [OK] Registration system online</div>
+      <div class="line warn">&gt; [!!] Preparing retro-future environment</div>
+      <div class="line ok">&gt; [OK] Grid uplink established — RIT Chennai</div>
+      <div class="line ok">&gt; [OK] Launching... Welcome to the Grid.</div>
+    </div>
+
+  </div>
+
+  <!-- ── REDIRECT after boot ───────────────────────── -->
+  <script src="js/main.js"></script>
+  <script>
+    // Animate percentage counter
+    const pct = document.getElementById('pct');
+    let p = 0;
+    const pctTimer = setInterval(() => {
+      p = Math.min(p + Math.floor(Math.random() * 4 + 1), 100);
+      if (pct) pct.textContent = p + '%';
+      if (p >= 100) clearInterval(pctTimer);
+    }, 60);
+
+    // Redirect to home after boot
+    setTimeout(() => {
+      window.location.href = 'home.html';
+    }, 6400);
+  </script>
+</body>
+</html>

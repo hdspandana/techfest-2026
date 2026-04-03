@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events — IEEE RIT TechFest 2026</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .page-hero {
+      padding: 9rem 2rem 4rem;
+      text-align: center;
+      position: relative; z-index: 2;
+      border-bottom: 1px solid var(--border-dim);
+    }
+
+    .events-page { padding: 4rem 2rem; position: relative; z-index: 2; }
+
+    /* ── FILTER TABS ──────────────────────────── */
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.2rem;
+      background: transparent;
+      border: 1px solid var(--border-dim);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0,245,255,0.2);
+    }
+
+    /* ── EVENTS TABLE ─────────────────────────── */
+    .events-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .ev-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .ev-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    .ev-card-top {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border-dim);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .ev-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      width: 3.5rem; height: 3.5rem;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+    }
+
+    .ev-meta { flex: 1; }
+
+    .ev-category {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .ev-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--text-bright);
+      line-height: 1.2;
+    }
+
+    .ev-card-body {
+      padding: 1.2rem 1.5rem;
+      flex: 1;
+    }
+
+    .ev-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .ev-tags {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+    }
+
+    .ev-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .ev-tag.team  { border-color: var(--neon-purple); color: var(--neon-purple); }
+    .ev-tag.prize { border-color: var(--neon-teal);   color: var(--neon-teal);   }
+    .ev-tag.day   { border-color: var(--neon-blue);   color: var(--neon-blue);   }
+
+    .ev-card-foot {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border-dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ev-register-link {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--neon-cyan);
+      text-shadow: var(--glow-cyan);
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    .ev-register-link:hover { letter-spacing: 0.2em; }
+
+    .ev-details-link {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    .ev-details-link:hover { color: var(--neon-teal); }
+
+    /* ── TOP STRIPE ───────────────────────────── */
+    .ev-stripe {
+      height: 3px;
+      background: var(--stripe-color, linear-gradient(90deg, var(--neon-purple), var(--neon-cyan)));
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="scanlines"></div>
+  <div class="particles"></div>
+
+  <nav class="navbar">
+    <a href="home.html" class="nav-logo">IEEE<span>·</span>RIT</a>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="events.html" class="active">Events</a></li>
+      <li><a href="home.html#about">About</a></li>
+      <li><a href="home.html#venue">Venue</a></li>
+    </ul>
+    <a href="#register" class="nav-register-btn">Register Now</a>
+  </nav>
+
+  <section class="page-hero content">
+    <p class="section-tag">// All Events</p>
+    <h1 class="section-title" style="font-size:clamp(2rem,6vw,4rem)">
+      Choose Your <span class="neon-text-cyan">Arena</span>
+    </h1>
+    <p style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-secondary);letter-spacing:0.2em;margin-top:1rem;">
+      12 EVENTS &nbsp;·&nbsp; 2 DAYS &nbsp;·&nbsp; ₹1,00,000+ PRIZE POOL
+    </p>
+  </section>
+
+  <section class="events-page content">
+    <div class="container">
+
+      <!-- Filter -->
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterEvents('all', this)">All Events</button>
+        <button class="filter-btn" onclick="filterEvents('technical', this)">Technical</button>
+        <button class="filter-btn" onclick="filterEvents('non-tech', this)">Non-Tech</button>
+        <button class="filter-btn" onclick="filterEvents('hardware', this)">Hardware</button>
+        <button class="filter-btn" onclick="filterEvents('management', this)">Management</button>
+      </div>
+
+      <!-- Events List -->
+      <div class="events-list" id="events-list">
+
+        <!-- HACKATHON -->
+        <div class="ev-card page-fade" data-cat="technical">
+          <div class="ev-stripe" style="--stripe-color: linear-gradient(90deg,var(--neon-purple),var(--neon-blue))"></div>
+          <div class="ev-card-top">
+            <div class="ev-icon">⚡</div>
+            <div class="ev-meta">
+              <div class="ev-category neon-text-purple">Technical</div>
+              <div class="ev-name">HackMatrix</div>
+            </div>
+          </div>
+          <div class="ev-card-body">
+            <p class="ev-desc">24-hour hackathon to build innovative solutions for real-world problems across domains like healthcare, agriculture, fintech, and smart cities.</p>
+            <div class="ev-tags">
+              <span class="ev-tag team">Team: 2–4</span>
+              <span class="ev-tag prize">₹15,000</span>
+              <span class="ev-tag day">Day 1 & 2</span>
+            </div>
+          </div>
+          <div class="ev-card-foot">
+            <a href="event-detail.html?event=hackathon" class="ev-details-link">Details →</a>
+            <a href="event-detail.html?event=hackathon#register" class="ev-register-link">Register ↗</a>
+          </div>
+        </div>
+
+        <!-- ROBOWAR -->
+        <div class="ev-card page-fade" data-cat="hardware">
+          <div class="ev-stripe" style="--stripe-color: linear-gradient(90deg,var(--neon-cyan),var(--neon-teal))"></div>
+          <div class="ev-card-top">
+            <div class="ev-icon">🤖</div>
+            <div class="ev-meta">
+              <div class="ev-category neon-text-cyan">Hardware</div>
+              <div class="ev-name">RoboWar</div>
+            </div>
+          </div>
+          <div class="ev-card-body">
+            <p class="ev-desc">Design a combat robot within given specs and battle it out in the arena. Only the strongest machine advances to the finals.</p>
+            <div class="ev-tags">
+              <span class="ev-tag team">Team: 2–3</span>
+              <span class="ev-tag prize">₹12,000</span>
+              <span class="ev-tag day">Day 1</span>
+            </div>
+          </div>
+          <div class="ev-card-foot">
+            <a href="event-detail.html?event=robotics" class="ev-details-link">Details →</a>
+            <a href="event-detail.html?event=robotics#register" class="ev-register-link">Register ↗</a>
+          </div>
+        </div>
+
+        <!-- CODE BLITZ -->
+        <div class="ev-card page-fade" data-cat="technical">
+          <div class="ev-stripe" style="--stripe-color: linear-gradient(90deg,var(--neon-teal),var(--neon-blue))"></div>
+          <div class="ev-card-top">
+            <div class="ev-icon">💻</div>
+            <div class="ev-meta">
+              <div class="ev-category neon-text-teal">Technical</div>
+              <div class="ev-name">Code Blitz</div>
+            </div>
+          </div>
+          <div class="ev-card-body">
+            <p class="ev-desc">Speed programming contest with algorithmic and data structure challenges. Solve maximum problems in minimum time.</p>
+            <div class="ev-tags">
+              <span class="ev-tag team">Solo/Duo</span>
+              <span class="ev-tag prize">₹8,000</span>
+              <span class="ev-tag day">Day 1</span>
+            </div>
+          </div>
+          <div class="ev-card-foot">
+            <a href="event-detail.html?event=coding" class="ev-details-link">Details →</a>
+            <a href="event-detail.html?event=coding#register" class="ev-register-link">Register ↗</a>
+          </div>
+        </div>
+
+        <!-- PAPER PRESENTATION -->
+        <div class="ev-card page-fade" data-cat="non-tech">
+          <div class="ev-stripe" style="--stripe-color: linear-gradient(90deg,var(--neon-purple),var(--neon-pink))"></div>
+          <div class="ev-card-top">
+            <div class="ev-icon">📄</div>
+            <div class="ev-meta">
+              <div class="ev-category neon-text-purple">Non-Tech</div>
+              <div class="ev-name">Paper Presentation</div>
+            </div>
+          </div>
+          <div class="ev-card-body">
+            <p class="ev-desc">Present your research paper on topics like AI/ML, IoT, blockchain, quantum computing, renewable energy, and more.</p>
+            <div class="ev-tags">
+              <span class="ev-tag team">Team: 1–2</span>
+              <span class="ev-tag prize">₹6,000</span>
+              <span class="ev-tag day">Day 2</span>
+            </div>
+          </div>
+          <div class="ev-card-foot">
+            <a href="event-detail.html?event=paper" class="ev-details-link">Details →</a>
+            <a href="event-detail.html?event=paper#register" class="ev-register-link">Register ↗</a>
+          </div>
+        </div>
+
+        <!-- CIRCUIT QUEST -->
+        <div class="ev-card page-fade" data-cat="technical">
+          <div class="ev-stripe" style="--stripe-color: linear-gradient(90deg,var(--neon-blue),var(--neon-cyan))"></div>
+          <div class="ev-card-top">
+            <div class="ev-icon">🔌</div>
+            <div class="ev-meta">
+              <div class="ev-category neon-text-blue">Technical</div>
+              <div class="ev-name">Circuit Quest</div>
+            </div>
+          </div>
+          <div class="ev-card-body">
+            <p class="ev-desc">Debug, design, and build electronic circuits under timed conditions. Tests your knowledge of analog and digital electronics.</p>
+            <div class="ev-tags">
+              <span class="ev-tag team">Solo</span>
+              <span class="ev-tag prize">₹5,000</span>
+              <span class="ev-tag day">Day 1</span>
+            </div>
+          </div>
+          <div class="ev-card-foot">
+            <a href="event-detail.html?event=circuit" class="ev-details-link">Details →</a>
+            <a href="event-detail.html?event=circuit#register" class="ev-register-link">Register ↗</a>
+          </div>
+        </div>
+
+        <!-- PROJECT EXPO -->
+        <div class="ev-card page-fade" data-cat="technical">
+          <div class="ev-stripe" style="--stripe-color: linear-gradient(90deg,var(--neon-teal),var(--neon-purple))"></div>
+          <div class="ev-card-top">
+            <div class="ev-icon">🏗️</div>
+            <div class="ev-meta">
+              <div class="ev-category neon-text-teal">Technical</div>
+              <div class="ev-name">Project Expo</div>
+            </div>
+          </div>
+          <div class="ev-card-body">
+            <p class="ev-desc">Showcase your innovative projects to industry experts and get evaluated on impact, feasibility, and innovation.</p>
+            <div class="ev-tags">
+              <span class="ev-tag team">Team: up to 4</span>
+              <span class="ev-tag prize">₹10,000</span>
+              <span class="ev-tag day">Day 2</span>
+            </div>
+          </div>
+          <div class="ev-card-foot">
+            <a href="event-detail.html?event=expo" class="ev-details-link">Details →</a>
+            <a href="event-detail.html?event=expo#register" class="ev-register-link">Register ↗</a>
+          </div>
+        </div>
+
+        <!-- TECH QUIZ -->
+        <div class="ev-card page-fade" data-cat="non-tech">
+          <div class="ev-stripe" style="--stripe-color: linear-gradient(90deg,var(--neon-cyan),var(--neon-purple))"></div>
+          <div class="ev-card-top">
+            <div class="ev-icon">🧠</div>
+            <div class="ev-meta">
+              <div class="ev-category neon-text-cyan">Non-Tech</div>
+              <div class="ev-name">Mind Matrix — Tech Quiz</div>
+            </div>
+          </div>
+          <div class="ev-card-body">
+            <p class="ev-desc">Battle of technical knowledge — science, engineering, current tech, and general aptitude. Multiple rounds, progressive elimination.</p>
+            <div class="ev-tags">
+              <span class="ev-tag team">Team: 2</span>
+              <span class="ev-tag prize">₹4,000</span>
+              <span class="ev-tag day">Day 1</span>
+            </div>
+          </div>
+          <div class="ev-card-foot">
+            <a href="event-detail.html?event=quiz" class="ev-details-link">Details →</a>
+            <a href="event-detail.html?event=quiz#register" class="ev-register-link">Register ↗</a>
+          </div>
+        </div>
+
+        <!-- UI/UX -->
+        <div class="ev-card page-fade" data-cat="technical">
+          <div class="ev-stripe" style="--stripe-color: linear-gradient(90deg,var(--neon-pink),var(--neon-purple))"></div>
+          <div class="ev-card-top">
+            <div class="ev-icon">🎨</div>
+            <div class="ev-meta">
+              <div class="ev-category" style="color:var(--neon-pink)">Design</div>
+              <div class="ev-name">UI/UX Design Clash</div>
+            </div>
+          </div>
+          <div class="ev-card-body">
+            <p class="ev-desc">Design a functional and beautiful app interface for a given problem statement using Figma or similar tools.</p>
+            <div class="ev-tags">
+              <span class="ev-tag team">Solo/Duo</span>
+              <span class="ev-tag prize">₹5,000</span>
+              <span class="ev-tag day">Day 1 & 2</span>
+            </div>
+          </div>
+          <div class="ev-card-foot">
+            <a href="event-detail.html?event=uiux" class="ev-details-link">Details →</a>
+            <a href="event-detail.html?event=uiux#register" class="ev-register-link">Register ↗</a>
+          </div>
+        </div>
+
+        <!-- BUSINESS PLAN -->
+        <div class="ev-card page-fade" data-cat="management">
+          <div class="ev-stripe" style="--stripe-color: linear-gradient(90deg,var(--neon-teal),var(--neon-blue))"></div>
+          <div class="ev-card-top">
+            <div class="ev-icon">📊</div>
+            <div class="ev-meta">
+              <div class="ev-category neon-text-teal">Management</div>
+              <div class="ev-name">Startup Pitch</div>
+            </div>
+          </div>
+          <div class="ev-card-body">
+            <p class="ev-desc">Pitch your startup idea to a panel of investors and mentors. Covers business model, market analysis, and go-to-market strategy.</p>
+            <div class="ev-tags">
+              <span class="ev-tag team">Team: 2–4</span>
+              <span class="ev-tag prize">₹7,000</span>
+              <span class="ev-tag day">Day 2</span>
+            </div>
+          </div>
+          <div class="ev-card-foot">
+            <a href="event-detail.html?event=startup" class="ev-details-link">Details →</a>
+            <a href="event-detail.html?event=startup#register" class="ev-register-link">Register ↗</a>
+          </div>
+        </div>
+
+        <!-- PHOTOGRAPHY -->
+        <div class="ev-card page-fade" data-cat="non-tech">
+          <div class="ev-stripe" style="--stripe-color: linear-gradient(90deg,var(--neon-purple),var(--neon-teal))"></div>
+          <div class="ev-card-top">
+            <div class="ev-icon">📸</div>
+            <div class="ev-meta">
+              <div class="ev-category neon-text-purple">Non-Tech</div>
+              <div class="ev-name">Tech Lens — Photography</div>
+            </div>
+          </div>
+          <div class="ev-card-body">
+            <p class="ev-desc">Capture the essence of technology through your lens. Submit best shots on the given theme within the event duration.</p>
+            <div class="ev-tags">
+              <span class="ev-tag team">Solo</span>
+              <span class="ev-tag prize">₹3,000</span>
+              <span class="ev-tag day">Day 1 & 2</span>
+            </div>
+          </div>
+          <div class="ev-card-foot">
+            <a href="event-detail.html?event=photo" class="ev-details-link">Details →</a>
+            <a href="event-detail.html?event=photo#register" class="ev-register-link">Register ↗</a>
+          </div>
+        </div>
+
+        <!-- GAMING -->
+        <div class="ev-card page-fade" data-cat="non-tech">
+          <div class="ev-stripe" style="--stripe-color: linear-gradient(90deg,var(--neon-blue),var(--neon-purple))"></div>
+          <div class="ev-card-top">
+            <div class="ev-icon">🎮</div>
+            <div class="ev-meta">
+              <div class="ev-category neon-text-blue">Non-Tech</div>
+              <div class="ev-name">Grid Games</div>
+            </div>
+          </div>
+          <div class="ev-card-body">
+            <p class="ev-desc">Competitive gaming tournament — BGMI, Valorant, and more. Represent your college and conquer the virtual arena.</p>
+            <div class="ev-tags">
+              <span class="ev-tag team">Solo/Squad</span>
+              <span class="ev-tag prize">₹5,000</span>
+              <span class="ev-tag day">Day 1</span>
+            </div>
+          </div>
+          <div class="ev-card-foot">
+            <a href="event-detail.html?event=gaming" class="ev-details-link">Details →</a>
+            <a href="event-detail.html?event=gaming#register" class="ev-register-link">Register ↗</a>
+          </div>
+        </div>
+
+        <!-- IOT CHALLENGE -->
+        <div class="ev-card page-fade" data-cat="hardware">
+          <div class="ev-stripe" style="--stripe-color: linear-gradient(90deg,var(--neon-cyan),var(--neon-blue))"></div>
+          <div class="ev-card-top">
+            <div class="ev-icon">📡</div>
+            <div class="ev-meta">
+              <div class="ev-category neon-text-cyan">Hardware</div>
+              <div class="ev-name">IoT Challenge</div>
+            </div>
+          </div>
+          <div class="ev-card-body">
+            <p class="ev-desc">Build a working IoT solution using provided hardware kits. Integrate sensors, actuators, and connectivity to solve a given problem.</p>
+            <div class="ev-tags">
+              <span class="ev-tag team">Team: 2–3</span>
+              <span class="ev-tag prize">₹8,000</span>
+              <span class="ev-tag day">Day 1 & 2</span>
+            </div>
+          </div>
+          <div class="ev-card-foot">
+            <a href="event-detail.html?event=iot" class="ev-details-link">Details →</a>
+            <a href="event-detail.html?event=iot#register" class="ev-register-link">Register ↗</a>
+          </div>
+        </div>
+
+      </div><!-- end events-list -->
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">IEEE RIT TECHFEST 2026</div>
+    <ul class="footer-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="home.html#about">About</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 IEEE RIT Student Branch · All Rights Reserved</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function filterEvents(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.ev-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

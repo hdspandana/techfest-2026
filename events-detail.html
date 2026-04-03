@@ -1,0 +1,914 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Details — IEEE RIT TechFest 2026</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── HERO BANNER ──────────────────────────────── */
+    .event-hero {
+      padding: 9rem 2rem 5rem;
+      position: relative; z-index: 2;
+      border-bottom: 1px solid var(--border-dim);
+      background: linear-gradient(180deg, rgba(191,0,255,0.06) 0%, transparent 100%);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      transition: var(--transition);
+    }
+
+    .back-link:hover { color: var(--neon-cyan); }
+
+    .event-hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .event-hero-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .event-hero-icon {
+      font-size: 4rem;
+      width: 6rem; height: 6rem;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      box-shadow: var(--glow-purple);
+      flex-shrink: 0;
+    }
+
+    .event-hero-info { flex: 1; }
+
+    .event-category {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--neon-teal);
+      text-shadow: var(--glow-teal);
+      margin-bottom: 0.5rem;
+    }
+
+    .event-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--text-bright);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .event-tagline {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .event-badges {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .ev-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .ev-badge.purple { border-color: var(--neon-purple); color: var(--neon-purple); }
+    .ev-badge.cyan   { border-color: var(--neon-cyan);   color: var(--neon-cyan); }
+    .ev-badge.teal   { border-color: var(--neon-teal);   color: var(--neon-teal); }
+    .ev-badge.blue   { border-color: var(--neon-blue);   color: var(--neon-blue); }
+
+    /* ── LAYOUT ───────────────────────────────────── */
+    .event-body {
+      padding: 4rem 2rem;
+      position: relative; z-index: 2;
+    }
+
+    .event-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .event-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ── TABS ─────────────────────────────────────── */
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border-dim);
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover { color: var(--neon-cyan); }
+
+    .tab-btn.active {
+      color: var(--neon-cyan);
+      border-bottom-color: var(--neon-cyan);
+      text-shadow: var(--glow-cyan);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: pageFadeIn 0.4s ease; }
+
+    /* ── CONTENT BLOCKS ───────────────────────────── */
+    .content-block { margin-bottom: 2.5rem; }
+
+    .content-block h3 {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--neon-purple);
+      text-shadow: var(--glow-purple);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .content-block h3::before {
+      content: '//';
+      opacity: 0.5;
+    }
+
+    .content-block p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── RULES LIST ───────────────────────────────── */
+    .rules-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .rules-list li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      padding: 0.75rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-left: 2px solid var(--neon-cyan);
+    }
+
+    .rule-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--neon-cyan);
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* ── ROUNDS ───────────────────────────────────── */
+    .rounds {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .round-item {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border-dim);
+    }
+
+    .round-item:last-child { border-bottom: none; }
+
+    .round-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--neon-purple);
+      opacity: 0.4;
+      width: 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .round-info h4 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      color: var(--text-bright);
+      margin-bottom: 0.3rem;
+    }
+
+    .round-info p {
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    /* ── COORDINATORS ─────────────────────────────── */
+    .coordinator-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .coord-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      padding: 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      transition: var(--transition);
+    }
+
+    .coord-card:hover {
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+    }
+
+    .coord-avatar {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--bg-void);
+      flex-shrink: 0;
+    }
+
+    .coord-info { flex: 1; }
+
+    .coord-name {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: var(--text-bright);
+      margin-bottom: 0.2rem;
+    }
+
+    .coord-role {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .coord-contact {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .coord-phone, .coord-email {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--neon-teal);
+      text-shadow: var(--glow-teal);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .coord-phone:hover, .coord-email:hover { color: var(--neon-cyan); }
+
+    /* ── SIDEBAR ──────────────────────────────────── */
+    .sidebar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      padding: 2rem;
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-card-title {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--neon-teal);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sidebar-card-title::before { content: '◈'; }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border-dim);
+      font-size: 0.85rem;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+
+    .info-key {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .info-val {
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .info-val.prize {
+      color: var(--neon-teal);
+      text-shadow: var(--glow-teal);
+      font-family: var(--font-display);
+    }
+
+    /* ── REGISTRATION FORM ────────────────────────── */
+    .reg-form-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      padding: 2rem;
+      position: relative;
+    }
+
+    .reg-form-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+    }
+
+    .reg-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--text-bright);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-void);
+      border: 1px solid var(--border-dim);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.65rem 0.9rem;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0,245,255,0.1);
+    }
+
+    .form-input::placeholder { color: var(--text-dim); }
+
+    select.form-input {
+      -webkit-appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239070bb'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+    }
+
+    select.form-input option { background: var(--bg-panel); }
+
+    .form-submit-btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+      color: var(--text-bright);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(191,0,255,0.3);
+      transition: var(--transition);
+      margin-top: 1rem;
+    }
+
+    .form-submit-btn:hover {
+      box-shadow: 0 0 30px rgba(191,0,255,0.6);
+      transform: translateY(-2px);
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(0,255,200,0.08);
+      border: 1px solid var(--neon-teal);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--neon-teal);
+      text-shadow: var(--glow-teal);
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+
+    /* ── PRIZE BLOCK ──────────────────────────────── */
+    .prize-block {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .prize-item {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .prize-place {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .prize-amount {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .prize-item:nth-child(1) .prize-amount { color: #ffd700; text-shadow: 0 0 10px #ffd700aa; }
+    .prize-item:nth-child(2) .prize-amount { color: #c0c0c0; text-shadow: 0 0 10px #c0c0c0aa; }
+    .prize-item:nth-child(3) .prize-amount { color: #cd7f32; text-shadow: 0 0 10px #cd7f32aa; }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="scanlines"></div>
+  <div class="particles"></div>
+
+  <nav class="navbar">
+    <a href="home.html" class="nav-logo">IEEE<span>·</span>RIT</a>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="events.html" class="active">Events</a></li>
+      <li><a href="home.html#about">About</a></li>
+    </ul>
+    <a href="#register" class="nav-register-btn">Register Now</a>
+  </nav>
+
+  <!-- ── EVENT HERO ──────────────────────────────── -->
+  <section class="event-hero">
+    <div class="event-hero-inner">
+      <a href="events.html" class="back-link">← Back to Events</a>
+
+      <div class="event-hero-top">
+        <div class="event-hero-icon" id="ev-icon">⚡</div>
+        <div class="event-hero-info">
+          <div class="event-category" id="ev-category">Technical</div>
+          <h1 class="event-title" id="ev-title">HackMatrix</h1>
+          <p class="event-tagline" id="ev-tagline">Build. Hack. Deploy. 24 hours of innovation.</p>
+          <div class="event-badges">
+            <span class="ev-badge purple" id="ev-team">Team: 2–4</span>
+            <span class="ev-badge cyan" id="ev-duration">24 Hours</span>
+            <span class="ev-badge teal" id="ev-prize">Prize: ₹15,000</span>
+            <span class="ev-badge blue" id="ev-day">Day 1 & 2</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── BODY ───────────────────────────────────── -->
+  <section class="event-body content">
+    <div class="event-layout">
+
+      <!-- MAIN CONTENT -->
+      <div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('overview', this)">Overview</button>
+          <button class="tab-btn" onclick="switchTab('rules', this)">Rules</button>
+          <button class="tab-btn" onclick="switchTab('rounds', this)">Rounds</button>
+          <button class="tab-btn" onclick="switchTab('coordinators', this)">Coordinators</button>
+        </div>
+
+        <!-- OVERVIEW TAB -->
+        <div class="tab-pane active" id="tab-overview">
+          <div class="content-block">
+            <h3>About the Event</h3>
+            <p id="ev-about">HackMatrix is a 24-hour hackathon where participants build innovative solutions to real-world problems. Teams will receive a problem statement at the start and must deliver a working prototype by the deadline.</p>
+            <p>This event tests your ability to work under pressure, collaborate effectively, and deliver quality software in a time-constrained environment.</p>
+          </div>
+
+          <div class="content-block">
+            <h3>Prize Distribution</h3>
+            <div class="prize-block">
+              <div class="prize-item">
+                <div class="prize-place">🥇 1st Place</div>
+                <div class="prize-amount" id="prize-1">₹8,000</div>
+              </div>
+              <div class="prize-item">
+                <div class="prize-place">🥈 2nd Place</div>
+                <div class="prize-amount" id="prize-2">₹5,000</div>
+              </div>
+              <div class="prize-item">
+                <div class="prize-place">🥉 3rd Place</div>
+                <div class="prize-amount" id="prize-3">₹2,000</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h3>Domains / Themes</h3>
+            <ul class="rules-list" id="ev-themes">
+              <li><span class="rule-num">01</span><span>Healthcare & MedTech — Improve patient care and diagnostics using technology</span></li>
+              <li><span class="rule-num">02</span><span>Smart Agriculture — Leverage IoT and AI for modern farming solutions</span></li>
+              <li><span class="rule-num">03</span><span>FinTech & Inclusion — Financial accessibility and digital payment innovations</span></li>
+              <li><span class="rule-num">04</span><span>Smart Cities & Mobility — Urban planning, traffic management, sustainability</span></li>
+              <li><span class="rule-num">05</span><span>Open Innovation — Any domain that solves a real problem creatively</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- RULES TAB -->
+        <div class="tab-pane" id="tab-rules">
+          <div class="content-block">
+            <h3>General Rules</h3>
+            <ul class="rules-list" id="ev-rules">
+              <li><span class="rule-num">R1</span><span>Participants must be currently enrolled students of any college. Valid college ID is mandatory.</span></li>
+              <li><span class="rule-num">R2</span><span>Team size must be strictly within the specified limits. Solo entries are not allowed.</span></li>
+              <li><span class="rule-num">R3</span><span>Registration must be completed online before the deadline. Spot registrations may be limited.</span></li>
+              <li><span class="rule-num">R4</span><span>All code must be original. Use of open-source libraries is permitted with proper attribution.</span></li>
+              <li><span class="rule-num">R5</span><span>The project must be developed during the event. Pre-built projects are disqualified.</span></li>
+              <li><span class="rule-num">R6</span><span>Decision of the judges is final and binding. No disputes will be entertained after results are announced.</span></li>
+              <li><span class="rule-num">R7</span><span>Participants must maintain discipline. Any misbehavior results in immediate disqualification.</span></li>
+              <li><span class="rule-num">R8</span><span>Plagiarism in any form will result in immediate disqualification and may lead to a ban from future events.</span></li>
+              <li><span class="rule-num">R9</span><span>Event coordinators have the final say on all event-specific disputes.</span></li>
+              <li><span class="rule-num">R10</span><span>Certificates will be issued to all participants who complete the event. Prizes will be awarded on the day itself.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ROUNDS TAB -->
+        <div class="tab-pane" id="tab-rounds">
+          <div class="content-block">
+            <h3>Event Structure</h3>
+            <div class="rounds">
+              <div class="round-item">
+                <div class="round-num">01</div>
+                <div class="round-info">
+                  <h4>Idea Pitching — 30 Minutes</h4>
+                  <p>Teams present their problem statement and proposed solution to judges. Focus is on clarity, innovation, and feasibility. Top teams advance to the building phase.</p>
+                </div>
+              </div>
+              <div class="round-item">
+                <div class="round-num">02</div>
+                <div class="round-info">
+                  <h4>Build Phase — 22 Hours</h4>
+                  <p>The main hackathon phase. Teams build their solution using any technology stack. Mentors will be available for guidance. Regular check-ins every 4 hours.</p>
+                </div>
+              </div>
+              <div class="round-item">
+                <div class="round-num">03</div>
+                <div class="round-info">
+                  <h4>Final Demo — 10 Minutes per Team</h4>
+                  <p>Present your working prototype to the judging panel. Demo must include a live working product, not just slides. Q&A session follows each demo.</p>
+                </div>
+              </div>
+              <div class="round-item">
+                <div class="round-num">04</div>
+                <div class="round-info">
+                  <h4>Results & Prize Distribution</h4>
+                  <p>Winners announced and prizes distributed. All participants receive certificates. Top projects may be recommended for incubation support.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COORDINATORS TAB -->
+        <div class="tab-pane" id="tab-coordinators">
+          <div class="content-block">
+            <h3>Student Coordinators</h3>
+            <div class="coordinator-cards">
+
+              <div class="coord-card">
+                <div class="coord-avatar">AK</div>
+                <div class="coord-info">
+                  <div class="coord-name">Arun Kumar S</div>
+                  <div class="coord-role">Chief Coordinator</div>
+                  <div class="coord-contact">
+                    <a href="tel:+919876543210" class="coord-phone">📞 +91 98765 43210</a>
+                    <a href="mailto:arun@rit.ac.in" class="coord-email">✉ arun@rit.ac.in</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="coord-card">
+                <div class="coord-avatar">PR</div>
+                <div class="coord-info">
+                  <div class="coord-name">Priya Rajan</div>
+                  <div class="coord-role">Technical Coordinator</div>
+                  <div class="coord-contact">
+                    <a href="tel:+919876543211" class="coord-phone">📞 +91 98765 43211</a>
+                    <a href="mailto:priya@rit.ac.in" class="coord-email">✉ priya@rit.ac.in</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="coord-card">
+                <div class="coord-avatar">KM</div>
+                <div class="coord-info">
+                  <div class="coord-name">Karthik Mani</div>
+                  <div class="coord-role">Logistics Coordinator</div>
+                  <div class="coord-contact">
+                    <a href="tel:+919876543212" class="coord-phone">📞 +91 98765 43212</a>
+                    <a href="mailto:karthik@rit.ac.in" class="coord-email">✉ karthik@rit.ac.in</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="coord-card">
+                <div class="coord-avatar">SN</div>
+                <div class="coord-info">
+                  <div class="coord-name">Sowmiya Nair</div>
+                  <div class="coord-role">Registration Coordinator</div>
+                  <div class="coord-contact">
+                    <a href="tel:+919876543213" class="coord-phone">📞 +91 98765 43213</a>
+                    <a href="mailto:sowmiya@rit.ac.in" class="coord-email">✉ sowmiya@rit.ac.in</a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end main content -->
+
+      <!-- SIDEBAR -->
+      <div>
+
+        <!-- Quick Info -->
+        <div class="sidebar-card">
+          <div class="corner-deco tl"></div>
+          <div class="corner-deco br"></div>
+          <div class="sidebar-card-title">Event Info</div>
+          <div class="info-row">
+            <span class="info-key">Date</span>
+            <span class="info-val">March 15–16, 2026</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Venue</span>
+            <span class="info-val">RIT Main Hall</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Team Size</span>
+            <span class="info-val" id="si-team">2–4 Members</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Duration</span>
+            <span class="info-val" id="si-duration">24 Hours</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Reg. Fee</span>
+            <span class="info-val" id="si-fee">₹200/team</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Prize Pool</span>
+            <span class="info-val prize" id="si-prize">₹15,000</span>
+          </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="reg-form-section" id="register">
+          <h3 class="reg-title">Register for <span class="neon-text-cyan" id="form-ev-name">HackMatrix</span></h3>
+
+          <form id="reg-form">
+            <div class="form-group">
+              <label class="form-label">Team / Player Name *</label>
+              <input type="text" class="form-input" placeholder="Enter team name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Leader's Full Name *</label>
+              <input type="text" class="form-input" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" class="form-input" placeholder="your@email.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" class="form-input" placeholder="+91 XXXXX XXXXX" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">College Name *</label>
+              <input type="text" class="form-input" placeholder="Your college" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Department *</label>
+              <select class="form-input" required>
+                <option value="" disabled selected>Select department</option>
+                <option>Computer Science & Engineering</option>
+                <option>Electronics & Communication</option>
+                <option>Electrical Engineering</option>
+                <option>Mechanical Engineering</option>
+                <option>Information Technology</option>
+                <option>Civil Engineering</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Year of Study *</label>
+              <select class="form-input" required>
+                <option value="" disabled selected>Select year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Number of Team Members *</label>
+              <input type="number" class="form-input" placeholder="e.g. 3" min="1" max="4" required />
+            </div>
+
+            <button type="submit" class="btn form-submit-btn">⚡ Confirm Registration</button>
+
+            <div class="form-success" id="form-success">
+              ✓ Registration Successful!<br>
+              Check your email for confirmation details.
+            </div>
+          </form>
+        </div>
+
+      </div><!-- end sidebar -->
+    </div><!-- end layout -->
+  </section>
+
+  <footer>
+    <div class="footer-logo">IEEE RIT TECHFEST 2026</div>
+    <ul class="footer-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="home.html#about">About</a></li>
+      <li><a href="home.html#venue">Venue</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 IEEE RIT Student Branch, Chennai · All Rights Reserved</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* ── TAB SWITCHING ─────────────────────────────── */
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    /* ── LOAD EVENT DATA ───────────────────────────── */
+    const events = {
+      hackathon: {
+        icon: '⚡', category: 'Technical', title: 'HackMatrix',
+        tagline: 'Build. Hack. Deploy. 24 hours of non-stop innovation.',
+        team: 'Team: 2–4', duration: '24 Hours', prize: 'Prize: ₹15,000', day: 'Day 1 & 2',
+        about: 'HackMatrix is a 24-hour hackathon where participants build innovative solutions to real-world problems. Teams receive a problem statement at the start and must deliver a working prototype by the deadline.',
+        fee: '₹200/team', prizes: ['₹8,000', '₹5,000', '₹2,000'],
+        formName: 'HackMatrix',
+      },
+      robotics: {
+        icon: '🤖', category: 'Hardware', title: 'RoboWar',
+        tagline: 'Design. Build. Battle. Only one bot survives.',
+        team: 'Team: 2–3', duration: '6 Hours', prize: 'Prize: ₹12,000', day: 'Day 1',
+        about: 'RoboWar is the ultimate combat robotics competition. Design a robot within the given weight and size constraints, then battle it out in the arena against other robots. Strategy, engineering, and quick thinking are the keys to victory.',
+        fee: '₹300/team', prizes: ['₹6,000', '₹4,000', '₹2,000'],
+        formName: 'RoboWar',
+      },
+      coding: {
+        icon: '💻', category: 'Technical', title: 'Code Blitz',
+        tagline: 'Speed. Accuracy. Domination. The clock is your enemy.',
+        team: 'Solo/Duo', duration: '3 Hours', prize: 'Prize: ₹8,000', day: 'Day 1',
+        about: 'Code Blitz is an intense competitive programming contest. Solve algorithmic challenges ranging from easy warmups to hard brain-busters. Ranked by problems solved and time taken.',
+        fee: '₹100/person', prizes: ['₹4,000', '₹2,500', '₹1,500'],
+        formName: 'Code Blitz',
+      },
+      paper: {
+        icon: '📄', category: 'Non-Tech', title: 'Paper Presentation',
+        tagline: 'Research. Present. Inspire. Share your vision with the world.',
+        team: 'Team: 1–2', duration: '10 Min Presentation', prize: 'Prize: ₹6,000', day: 'Day 2',
+        about: 'Present your research on any cutting-edge technology topic to a panel of faculty and industry judges. Papers are evaluated on originality, technical depth, clarity of presentation, and Q&A performance.',
+        fee: '₹150/team', prizes: ['₹3,000', '₹2,000', '₹1,000'],
+        formName: 'Paper Presentation',
+      },
+      circuit: {
+        icon: '🔌', category: 'Technical', title: 'Circuit Quest',
+        tagline: 'Debug. Design. Deliver. Show your hardware mastery.',
+        team: 'Solo', duration: '2 Hours', prize: 'Prize: ₹5,000', day: 'Day 1',
+        about: 'Circuit Quest challenges your knowledge of analog and digital electronics. Participants will be given circuit boards with intentional faults to debug, and also design simple circuits from given specifications.',
+        fee: '₹100/person', prizes: ['₹2,500', '₹1,500', '₹1,000'],
+        formName: 'Circuit Quest',
+      },
+      expo: {
+        icon: '🏗️', category: 'Technical', title: 'Project Expo',
+        tagline: 'Innovate. Showcase. Inspire. Show what you have built.',
+        team: 'Team: up to 4', duration: 'Full Day', prize: 'Prize: ₹10,000', day: 'Day 2',
+        about: 'Project Expo is a platform to showcase your innovative engineering projects. From working prototypes to research demonstrations, impress industry experts and faculty judges with your creation.',
+        fee: '₹250/team', prizes: ['₹5,000', '₹3,000', '₹2,000'],
+        formName: 'Project Expo',
+      },
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const eventKey  = urlParams.get('event') || 'hackathon';
+    const ev        = events[eventKey] || events.hackathon;
+
+    // Populate page
+    document.getElementById('ev-icon').textContent      = ev.icon;
+    document.getElementById('ev-category').textContent  = ev.category;
+    document.getElementById('ev-title').textContent     = ev.title;
+    document.getElementById('ev-tagline').textContent   = ev.tagline;
+    document.getElementById('ev-team').textContent      = ev.team;
+    document.getElementById('ev-duration').textContent  = ev.duration;
+    document.getElementById('ev-prize').textContent     = ev.prize;
+    document.getElementById('ev-day').textContent       = ev.day;
+    document.getElementById('ev-about').textContent     = ev.about;
+    document.getElementById('si-team').textContent      = ev.team.replace('Team: ','') + ' Members';
+    document.getElementById('si-duration').textContent  = ev.duration;
+    document.getElementById('si-fee').textContent       = ev.fee;
+    document.getElementById('si-prize').textContent     = ev.prize.replace('Prize: ','');
+    document.getElementById('form-ev-name').textContent = ev.formName;
+    document.title = ev.title + ' — IEEE RIT TechFest 2026';
+
+    if (ev.prizes) {
+      document.getElementById('prize-1').textContent = ev.prizes[0];
+      document.getElementById('prize-2').textContent = ev.prizes[1];
+      document.getElementById('prize-3').textContent = ev.prizes[2];
+    }
+  </script>
+</body>
+</html>

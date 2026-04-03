@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IEEE RIT TechFest 2026 — Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── HOME-SPECIFIC STYLES ─────────────────────── */
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--neon-teal);
+      text-shadow: var(--glow-teal);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeDown 0.8s ease 0.2s both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      line-height: 1.0;
+      margin-bottom: 0.5rem;
+      animation: fadeDown 0.8s ease 0.4s both;
+    }
+
+    .hero-title .line1 {
+      display: block;
+      font-size: clamp(2rem, 6vw, 5rem);
+      color: var(--text-bright);
+      letter-spacing: 0.1em;
+    }
+
+    .hero-title .line2 {
+      display: block;
+      font-size: clamp(3.5rem, 12vw, 9rem);
+      color: transparent;
+      -webkit-text-stroke: 2px var(--neon-cyan);
+      letter-spacing: 0.06em;
+      position: relative;
+    }
+
+    .hero-title .line2 span {
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan), var(--neon-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      -webkit-text-stroke: 0;
+      filter: drop-shadow(0 0 20px rgba(0,245,255,0.5));
+    }
+
+    .hero-title .line3 {
+      display: block;
+      font-size: clamp(2rem, 6vw, 5rem);
+      color: var(--neon-purple);
+      text-shadow: var(--glow-purple);
+      letter-spacing: 0.2em;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-mono);
+      font-size: clamp(0.75rem, 1.5vw, 1rem);
+      color: var(--text-secondary);
+      letter-spacing: 0.15em;
+      max-width: 600px;
+      margin: 1.5rem auto 2.5rem;
+      animation: fadeUp 0.8s ease 0.8s both;
+    }
+
+    .hero-tagline strong {
+      color: var(--neon-teal);
+      text-shadow: var(--glow-teal);
+      font-weight: 400;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 0.8s ease 1s both;
+    }
+
+    /* FLOATING BADGE */
+    .hero-badge {
+      position: absolute;
+      top: 12rem; right: 5%;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--neon-purple);
+      border: 1px solid var(--neon-purple);
+      padding: 0.5rem 0.8rem;
+      letter-spacing: 0.1em;
+      animation: badgePulse 3s ease-in-out infinite;
+      display: none;
+    }
+
+    @media (min-width: 900px) { .hero-badge { display: block; } }
+
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(191,0,255,0.3); }
+      50%       { box-shadow: 0 0 20px rgba(191,0,255,0.6); }
+    }
+
+    /* SCROLL INDICATOR */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      animation: fadeUp 1s ease 1.5s both;
+    }
+
+    .scroll-hint span {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-arrow {
+      width: 20px; height: 30px;
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .scroll-arrow::after {
+      content: '';
+      position: absolute;
+      top: 5px; left: 50%;
+      transform: translateX(-50%);
+      width: 3px; height: 6px;
+      background: var(--neon-cyan);
+      border-radius: 2px;
+      animation: scrollBob 1.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollBob {
+      0%, 100% { top: 5px; }
+      50%       { top: 14px; }
+    }
+
+    /* ── COUNTDOWN ───────────────────────────────── */
+    .countdown-section {
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border-dim);
+      border-bottom: 1px solid var(--border-dim);
+      background: linear-gradient(180deg, transparent, rgba(0,102,255,0.04), transparent);
+    }
+
+    .countdown-label-top {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--neon-purple);
+      text-shadow: var(--glow-purple);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    #countdown {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-item {
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+
+    .countdown-box {
+      position: relative;
+      padding: 1.2rem 1.8rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      min-width: 100px;
+    }
+
+    .countdown-box::before,
+    .countdown-box::after {
+      content: '';
+      position: absolute;
+      width: 8px; height: 8px;
+      border-color: var(--neon-cyan);
+      border-style: solid;
+    }
+
+    .countdown-box::before {
+      top: -1px; left: -1px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .countdown-box::after {
+      bottom: -1px; right: -1px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .countdown-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900;
+      color: var(--neon-cyan);
+      text-shadow: var(--glow-cyan);
+      line-height: 1;
+      display: block;
+    }
+
+    .countdown-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .countdown-colon {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--neon-purple);
+      text-shadow: var(--glow-purple);
+      margin-bottom: 1.5rem;
+      animation: colonBlink 1s step-end infinite;
+    }
+
+    @keyframes colonBlink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    .countdown-date {
+      margin-top: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--neon-teal);
+      text-shadow: var(--glow-teal);
+      letter-spacing: 0.2em;
+    }
+
+    /* ── INFO STATS ──────────────────────────────── */
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      border-top: 1px solid var(--border-dim);
+      border-bottom: 1px solid var(--border-dim);
+      position: relative; z-index: 2;
+    }
+
+    .stat-item {
+      flex: 1; min-width: 150px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      border-right: 1px solid var(--border-dim);
+      background: var(--bg-panel);
+      transition: background 0.3s;
+    }
+
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover { background: var(--bg-card); }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* ── EVENTS GRID ─────────────────────────────── */
+    .events-section {
+      padding: 5rem 2rem;
+      position: relative; z-index: 2;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .event-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      padding: 2rem;
+      position: relative;
+      transition: var(--transition);
+      overflow: hidden;
+      text-decoration: none;
+      display: block;
+    }
+
+    .event-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--card-color, linear-gradient(90deg, var(--neon-purple), var(--neon-cyan)));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .event-card:hover {
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .event-card:hover::before { transform: scaleX(1); }
+
+    .event-card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .event-card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      color: var(--text-secondary);
+    }
+
+    .event-card-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--text-bright);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .event-card-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .event-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-dim);
+      padding-top: 1rem;
+      margin-top: auto;
+    }
+
+    .event-card-prize {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--neon-teal);
+      text-shadow: var(--glow-teal);
+    }
+
+    .event-card-arrow {
+      font-size: 1rem;
+      color: var(--neon-cyan);
+      transition: transform 0.3s;
+    }
+
+    .event-card:hover .event-card-arrow { transform: translateX(4px); }
+
+    /* ── QUOTE MARQUEE ───────────────────────────── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border-dim);
+      border-bottom: 1px solid var(--border-dim);
+      padding: 1rem 0;
+      background: var(--bg-panel);
+      position: relative; z-index: 2;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 4rem;
+      white-space: nowrap;
+      animation: marqueeScroll 30s linear infinite;
+    }
+
+    .marquee-track span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .marquee-track span strong {
+      color: var(--neon-cyan);
+      font-weight: 400;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── ABOUT SECTION ───────────────────────────── */
+    .about-section {
+      padding: 5rem 2rem;
+      position: relative; z-index: 2;
+      background: linear-gradient(180deg, transparent, rgba(191,0,255,0.04), transparent);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+    .about-text p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p strong { color: var(--neon-teal); font-weight: 600; }
+
+    .about-visual {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hex-ring {
+      width: 280px; height: 280px;
+      border: 2px solid var(--neon-purple);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--glow-purple), inset 0 0 40px rgba(191,0,255,0.1);
+      animation: hexSpin 20s linear infinite;
+      position: relative;
+    }
+
+    .hex-inner {
+      width: 200px; height: 200px;
+      border: 1px solid var(--neon-cyan);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--glow-cyan);
+      animation: hexSpin 15s linear infinite reverse;
+    }
+
+    .hex-center {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--neon-teal);
+      text-shadow: var(--glow-teal);
+      text-align: center;
+      letter-spacing: 0.1em;
+      line-height: 1.6;
+    }
+
+    @keyframes hexSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .hex-dot {
+      position: absolute;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      top: -5px; left: 50%; margin-left: -5px;
+      background: var(--neon-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    /* ── SPONSORS / VENUE ────────────────────────── */
+    .venue-section {
+      padding: 3rem 2rem;
+      position: relative; z-index: 2;
+      text-align: center;
+    }
+
+    .venue-card {
+      display: inline-block;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      padding: 2rem 3rem;
+      position: relative;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .venue-card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--neon-purple);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .venue-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--text-bright);
+      margin-bottom: 0.3rem;
+    }
+
+    .venue-addr {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="scanlines"></div>
+  <div class="particles"></div>
+
+  <!-- ── NAVBAR ───────────────────────────────────── -->
+  <nav class="navbar">
+    <a href="home.html" class="nav-logo">IEEE<span>·</span>RIT</a>
+    <ul class="nav-links">
+      <li><a href="home.html" class="active">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a href="events.html" class="nav-register-btn">Register Now</a>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────── -->
+  <section class="hero content">
+    <div class="hero-badge mono">◈ &nbsp;MARCH 15–16, 2026 &nbsp;◈</div>
+
+    <p class="hero-eyebrow">◆ IEEE RIT Student Branch Presents ◆</p>
+
+    <h1 class="hero-title">
+      <span class="line1">TECHFEST</span>
+      <span class="line2"><span>2026</span></span>
+      <span class="line3">IGNITE THE GRID</span>
+    </h1>
+
+    <p class="hero-tagline">
+      Where technology meets imagination.<br>
+      <strong>Code. Create. Conquer.</strong> — RIT's biggest annual tech festival.
+    </p>
+
+    <div class="hero-btns">
+      <a href="events.html" class="btn btn-cyan">Explore Events</a>
+      <a href="events.html" class="btn btn-outline-purple">Register Now</a>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-arrow"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ───────────────────────────────────── -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>◆ <strong>HACKATHON</strong> &nbsp;—&nbsp; 24 HRS OF CODE</span>
+      <span>◆ <strong>PAPER PRESENTATION</strong></span>
+      <span>◆ <strong>ROBOTICS</strong> &nbsp;—&nbsp; BATTLE BOTS</span>
+      <span>◆ <strong>CIRCUIT DESIGN</strong></span>
+      <span>◆ <strong>CODING BLITZ</strong></span>
+      <span>◆ <strong>PROJECT EXPO</strong></span>
+      <span>◆ <strong>QUIZ</strong> &nbsp;—&nbsp; MIND MATRIX</span>
+      <span>◆ <strong>TECHFEST 2026</strong> &nbsp;—&nbsp; IEEE RIT</span>
+      <!-- duplicate for seamless loop -->
+      <span>◆ <strong>HACKATHON</strong> &nbsp;—&nbsp; 24 HRS OF CODE</span>
+      <span>◆ <strong>PAPER PRESENTATION</strong></span>
+      <span>◆ <strong>ROBOTICS</strong> &nbsp;—&nbsp; BATTLE BOTS</span>
+      <span>◆ <strong>CIRCUIT DESIGN</strong></span>
+      <span>◆ <strong>CODING BLITZ</strong></span>
+      <span>◆ <strong>PROJECT EXPO</strong></span>
+      <span>◆ <strong>QUIZ</strong> &nbsp;—&nbsp; MIND MATRIX</span>
+      <span>◆ <strong>TECHFEST 2026</strong> &nbsp;—&nbsp; IEEE RIT</span>
+    </div>
+  </div>
+
+  <!-- ── COUNTDOWN ─────────────────────────────────── -->
+  <section class="countdown-section">
+    <p class="countdown-label-top">⏱ &nbsp; EVENT BEGINS IN &nbsp; ⏱</p>
+    <div id="countdown"><!-- injected by JS --></div>
+    <p class="countdown-date mono">◆ &nbsp; 15 MARCH 2026 &nbsp;·&nbsp; 09:00 AM IST &nbsp;·&nbsp; RIT CAMPUS &nbsp; ◆</p>
+  </section>
+
+  <!-- ── STATS ─────────────────────────────────────── -->
+  <div class="stats-row content">
+    <div class="stat-item" data-reveal style="--delay:0.1s">
+      <div class="stat-num neon-text-cyan">12+</div>
+      <div class="stat-label">Events</div>
+    </div>
+    <div class="stat-item" data-reveal style="--delay:0.2s">
+      <div class="stat-num neon-text-purple">₹1L+</div>
+      <div class="stat-label">Prize Pool</div>
+    </div>
+    <div class="stat-item" data-reveal style="--delay:0.3s">
+      <div class="stat-num neon-text-teal">500+</div>
+      <div class="stat-label">Participants</div>
+    </div>
+    <div class="stat-item" data-reveal style="--delay:0.4s">
+      <div class="stat-num neon-text-blue">2</div>
+      <div class="stat-label">Days</div>
+    </div>
+    <div class="stat-item" data-reveal style="--delay:0.5s">
+      <div class="stat-num neon-text-cyan">∞</div>
+      <div class="stat-label">Memories</div>
+    </div>
+  </div>
+
+  <!-- ── EVENTS PREVIEW ────────────────────────────── -->
+  <section class="events-section content">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <p class="section-tag">// Featured Events</p>
+        <h2 class="section-title">Choose Your Arena</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="events-grid">
+
+        <a href="event-detail.html?event=hackathon" class="event-card" data-reveal style="--delay:0.1s; --card-color: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));">
+          <span class="event-card-icon">⚡</span>
+          <div class="event-card-tag">Technical · 24 Hrs</div>
+          <h3 class="event-card-title">HackMatrix</h3>
+          <p class="event-card-desc">Build, hack, and deploy in 24 hours. Solve real-world problems with code and creativity.</p>
+          <div class="event-card-footer">
+            <span class="event-card-prize">Prize pool: ₹15,000</span>
+            <span class="event-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="event-detail.html?event=robotics" class="event-card" data-reveal style="--delay:0.2s; --card-color: linear-gradient(90deg, var(--neon-cyan), var(--neon-teal));">
+          <span class="event-card-icon">🤖</span>
+          <div class="event-card-tag">Hardware · Team of 3</div>
+          <h3 class="event-card-title">RoboWar</h3>
+          <p class="event-card-desc">Design, build, and battle your robot in the arena. Only the strongest machine survives.</p>
+          <div class="event-card-footer">
+            <span class="event-card-prize">Prize pool: ₹12,000</span>
+            <span class="event-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="event-detail.html?event=coding" class="event-card" data-reveal style="--delay:0.3s; --card-color: linear-gradient(90deg, var(--neon-teal), var(--neon-blue));">
+          <span class="event-card-icon">💻</span>
+          <div class="event-card-tag">Technical · Solo/Duo</div>
+          <h3 class="event-card-title">Code Blitz</h3>
+          <p class="event-card-desc">Race against time and other coders. Solve algorithmic problems faster than your competition.</p>
+          <div class="event-card-footer">
+            <span class="event-card-prize">Prize pool: ₹8,000</span>
+            <span class="event-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="event-detail.html?event=paper" class="event-card" data-reveal style="--delay:0.1s; --card-color: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));">
+          <span class="event-card-icon">📄</span>
+          <div class="event-card-tag">Non-Tech · Team of 2</div>
+          <h3 class="event-card-title">Paper Presentation</h3>
+          <p class="event-card-desc">Present your research on cutting-edge tech topics to a panel of industry experts.</p>
+          <div class="event-card-footer">
+            <span class="event-card-prize">Prize pool: ₹6,000</span>
+            <span class="event-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="event-detail.html?event=circuit" class="event-card" data-reveal style="--delay:0.2s; --card-color: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));">
+          <span class="event-card-icon">🔌</span>
+          <div class="event-card-tag">Technical · Solo</div>
+          <h3 class="event-card-title">Circuit Quest</h3>
+          <p class="event-card-desc">Design and debug electronic circuits under pressure. Test your hardware instincts.</p>
+          <div class="event-card-footer">
+            <span class="event-card-prize">Prize pool: ₹5,000</span>
+            <span class="event-card-arrow">→</span>
+          </div>
+        </a>
+
+        <a href="events.html" class="event-card" data-reveal style="--delay:0.3s; --card-color: linear-gradient(90deg, var(--neon-teal), var(--neon-purple));">
+          <span class="event-card-icon">+</span>
+          <div class="event-card-tag">And more...</div>
+          <h3 class="event-card-title">7 More Events</h3>
+          <p class="event-card-desc">Quiz, Project Expo, Photography, Gaming, UI/UX Challenge, and more await you.</p>
+          <div class="event-card-footer">
+            <span class="event-card-prize">View All Events</span>
+            <span class="event-card-arrow">→</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ──────────────────────────────────────── -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text" data-reveal>
+          <p class="section-tag">// About TechFest</p>
+          <h2 class="section-title mb-4">IEEE RIT<br><span class="neon-text-cyan">TechFest 2026</span></h2>
+          <p>TechFest is the annual technical festival of <strong>RIT Chennai</strong>, organized by the IEEE Student Branch. We bring together the brightest minds across engineering disciplines for two days of intense competition, learning, and innovation.</p>
+          <p>From hardware battles to software sprints, our events are designed to challenge your skills, expand your thinking, and connect you with a community of tech enthusiasts.</p>
+          <p>This year's theme: <strong>Ignite the Grid</strong> — a tribute to the future builders who will wire tomorrow's world.</p>
+          <div class="mt-4">
+            <a href="events.html" class="btn btn-outline-teal">View All Events →</a>
+          </div>
+        </div>
+        <div class="about-visual" data-reveal style="--delay:0.3s">
+          <div class="hex-ring">
+            <div class="hex-dot"></div>
+            <div class="hex-inner">
+              <div class="hex-center">
+                IEEE<br>RIT<br>2026
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <!-- ── FOOTER ─────────────────────────────────────── -->
+  <footer>
+    <div class="footer-logo">IEEE RIT TECHFEST 2026</div>
+    <ul class="footer-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 IEEE RIT Student Branch, Banglore · All Rights Reserved</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
